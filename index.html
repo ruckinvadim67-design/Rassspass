@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#09090b">
+  <title>0331-09</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-text: #fafafa;
+      --soft: #f4f4f5;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #18181b;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #fafafa;
+      --accent-text: #09090b;
+      --soft: #27272a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 0 0 48px;
+    }
+
+    header {
+      padding: 28px 24px 20px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+
+    .theme-btn:active { background: var(--soft); }
+
+    .weeks {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .week-btn {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .week-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .days {
+      display: flex;
+      gap: 6px;
+      padding: 20px 24px 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .days::-webkit-scrollbar { display: none; }
+
+    .day-btn {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .day-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .content {
+      padding: 12px 24px 0;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .day-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .day-header span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lessons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .time-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pair {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .time {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subject {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .meta span + span::before {
+      content: "·";
+      margin: 0 6px;
+      opacity: 0.5;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>0331-09</h1>
+          <p class="subtitle">1 курс · Юриспруденция</p>
+        </div>
+        <button class="theme-btn" id="themeBtn">◐</button>
+      </div>
+
+      <div class="weeks">
+        <button class="week-btn active" data-week="1">Неделя 1</button>
+        <button class="week-btn" data-week="2">Неделя 2</button>
+      </div>
+    </header>
+
+    <nav class="days" id="days"></nav>
+
+    <main class="content">
+      <div class="day-header">
+        <h2 id="dayName">Понедельник</h2>
+        <span id="pairCount">0 пар</span>
+      </div>
+      <div class="lessons" id="lessons"></div>
+    </main>
+
+    <footer>1 семестр 2026–2027</footer>
+  </div>
+
+  <script>
+    const SCHEDULE = {
+      1: {
+        mon: [
+          {p:1,t:"08:30–10:00",s:"Информатика",type:"лекция",tea:"Старикова Л.В.",r:"229"},
+          {p:2,t:"10:15–11:45",s:"ОБЖ",type:"лекция",tea:"Захарова Н.В.",r:"229"},
+          {p:3,t:"12:30–14:00",s:"История",type:"лекция",tea:"Барышникова И.Н.",r:"229"},
+          {p:4,t:"14:15–15:45",s:"Математика",type:"лекция",tea:"Мельченкова Е.Н.",r:"229"}
+        ],
+        tue: [
+          {p:1,t:"08:30–10:00",s:"Обществознание",type:"",tea:"Мартинович Н.И.",r:"213"},
+          {p:2,t:"10:15–11:45",s:"Русский язык",type:"",tea:"Воротников С.Ю.",r:"212"},
+          {p:3,t:"12:30–14:00",s:"Иностранный язык",type:"",tea:"Сафонова / Тутов",r:"232/407"}
+        ],
+        wed: [
+          {p:2,t:"10:15–11:45",s:"Русский язык",type:"",tea:"Воротников С.Ю.",r:"223"},
+          {p:3,t:"12:30–14:00",s:"Физкультура",type:"",tea:"Дулик А.А.",r:"с/з"},
+          {p:4,t:"14:15–15:45",s:"Математика",type:"лекция",tea:"Мельченкова Е.Н.",r:"229"},
+          {p:5,t:"16:00–17:30",s:"Математика",type:"пр.з",tea:"Мельченкова Е.Н.",r:"303"}
+        ],
+        thu: [
+          {p:1,t:"08:30–10:00",s:"Физика",type:"лекция",tea:"Солодкова Н.Н.",r:"229"},
+          {p:2,t:"10:15–11:45",s:"Химия",type:"пр.з",tea:"Солодкова Н.Н.",r:"234"},
+          {p:3,t:"12:30–14:00",s:"География",type:"лекция",tea:"Солодкова Н.Н.",r:"229"}
+        ],
+        fri: [
+          {p:1,t:"08:30–10:00",s:"История",type:"пр.з",tea:"Барышникова И.Н.",r:"213"},
+          {p:2,t:"10:15–11:45",s:"Информатика",type:"",tea:"Старикова / Иванова",r:"310/307"},
+          {p:3,t:"12:30–14:00",s:"Обществознание",type:"",tea:"Мартинович Н.И.",r:"213"},
+          {p:4,t:"14:15–15:45",s:"Биология",type:"лекция",tea:"Солодкова Н.Н.",r:"229"}
+        ]
+      },
+      2: {
+        mon: [
+          {p:1,t:"08:30–10:00",s:"Химия",type:"лекция",tea:"Солодкова Н.Н.",r:"229"},
+          {p:2,t:"10:15–11:45",s:"Биология",type:"пр.з",tea:"Солодкова Н.Н.",r:"234"},
+          {p:3,t:"12:30–14:00",s:"Физкультура",type:"",tea:"Дулик А.А.",r:"с/з"},
+          {p:4,t:"14:15–15:45",s:"Физика",type:"лекция",tea:"Солодкова Н.Н.",r:"229"}
+        ],
+        tue: [
+          {p:2,t:"10:15–11:45",s:"Русский язык",type:"",tea:"Воротников С.Ю.",r:"212"},
+          {p:3,t:"12:30–14:00",s:"Иностранный язык",type:"",tea:"Сафонова / Тутов",r:"232/407"},
+          {p:4,t:"14:15–15:45",s:"Обществознание",type:"",tea:"Мартинович Н.И.",r:"231"}
+        ],
+        wed: [
+          {p:1,t:"08:30–10:00",s:"История",type:"лекция",tea:"Барышникова И.Н.",r:"229"},
+          {p:2,t:"10:15–11:45",s:"ОБЖ",type:"пр.з",tea:"Захарова Н.В.",r:"304"},
+          {p:3,t:"12:30–14:00",s:"Русский язык",type:"",tea:"Воротников С.Ю.",r:"223"},
+          {p:4,t:"14:15–15:45",s:"Математика",type:"лекция",tea:"Мельченкова Е.Н.",r:"229"}
+        ],
+        thu: [
+          {p:1,t:"08:30–10:00",s:"Физика",type:"лекция",tea:"Солодкова Н.Н.",r:"229"},
+          {p:2,t:"10:15–11:45",s:"География",type:"пр.з",tea:"Солодкова Н.Н.",r:"234"},
+          {p:3,t:"12:30–14:00",s:"Математика",type:"пр.з",tea:"Мельченкова Е.Н.",r:"303"}
+        ],
+        fri: [
+          {p:1,t:"08:30–10:00",s:"Иностранный язык",type:"",tea:"Сафонова / Тутов",r:"232/407"},
+          {p:2,t:"10:15–11:45",s:"Информатика",type:"",tea:"Старикова / Иванова",r:"310/307"},
+          {p:3,t:"12:30–14:00",s:"ИП Обществознание",type:"",tea:"Мартинович Н.И.",r:"213"},
+          {p:4,t:"14:15–15:45",s:"Математика",type:"лекция",tea:"Мельченкова Е.Н.",r:"229"}
+        ]
+      }
+    };
+
+    const DAYS = [
+      {id:"mon", short:"Пн", full:"Понедельник"},
+      {id:"tue", short:"Вт", full:"Вторник"},
+      {id:"wed", short:"Ср", full:"Среда"},
+      {id:"thu", short:"Чт", full:"Четверг"},
+      {id:"fri", short:"Пт", full:"Пятница"}
+    ];
+
+    let week = 1;
+    let day = "mon";
+
+    const todayMap = {1:"mon",2:"tue",3:"wed",4:"thu",5:"fri"};
+    const d = new Date().getDay();
+    if (todayMap[d]) day = todayMap[d];
+
+    const saved = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", saved);
+
+    document.getElementById("themeBtn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    };
+
+    document.querySelectorAll(".week-btn").forEach(btn => {
+      btn.onclick = () => {
+        week = +btn.dataset.week;
+        document.querySelectorAll(".week-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      };
+    });
+
+    function renderDays() {
+      const nav = document.getElementById("days");
+      nav.innerHTML = DAYS.map(d =>
+        `<button class="day-btn ${d.id === day ? "active" : ""}" data-day="${d.id}">${d.short}</button>`
+      ).join("");
+      nav.querySelectorAll(".day-btn").forEach(btn => {
+        btn.onclick = () => {
+          day = btn.dataset.day;
+          renderDays();
+          render();
+        };
+      });
+    }
+
+    function plural(n) {
+      if (n % 10 === 1 && n % 100 !== 11) return "пара";
+      if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return "пары";
+      return "пар";
+    }
+
+    function render() {
+      const list = SCHEDULE[week][day] || [];
+      const info = DAYS.find(d => d.id === day);
+      document.getElementById("dayName").textContent = info.full;
+      document.getElementById("pairCount").textContent = list.length ? `${list.length} ${plural(list.length)}` : "нет пар";
+
+      const box = document.getElementById("lessons");
+      if (!list.length) {
+        box.innerHTML = `<div class="empty">Свободный день</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(l => `
+        <div class="card">
+          <div class="time-block">
+            <div class="pair">${l.p} пара</div>
+            <div class="time">${l.t}</div>
+          </div>
+          <div class="info">
+            <div class="subject">
+              ${l.s}
+              ${l.type ? `<span class="badge">${l.type}</span>` : ""}
+            </div>
+            <div class="meta">
+              <span>${l.tea}</span><span>ауд. ${l.r}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderDays();
+    render();
+  </script>
+</body>
+</html>
